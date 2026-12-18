@@ -1,0 +1,2113 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>蒂姆·費里斯 12 核心句型｜日文・印尼語 10 大領域語音練習</title>
+  <style>
+    /* =========================================================================
+       1. 現代簡約教育風格設計系統（支援日文／印尼語雙主題動態切換）
+       ========================================================================= */
+    :root {
+      --bg-page: #f4f6f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-hover: #f8fafc;
+      --border-light: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      /* 預設主題：日文（緋紅／櫻花靛色系） */
+      --accent: #be123c;
+      --accent-hover: #9f1239;
+      --accent-soft: #fff1f2;
+      --accent-border: #fecdd3;
+      --accent-ring: rgba(190, 18, 60, 0.16);
+
+      --tag-ctx-text: #0f766e;
+      --tag-ctx-bg: #f0fdfa;
+      --tag-ctx-border: #99f6e4;
+
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --danger-border: #fecaca;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.07);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Hiragino Sans", "Meiryo", sans-serif;
+    }
+
+    /* 印尼語主題（翡翠綠／熱帶青色系） */
+    body[data-lang="id"] {
+      --accent: #047857;
+      --accent-hover: #065f46;
+      --accent-soft: #ecfdf5;
+      --accent-border: #a7f3d0;
+      --accent-ring: rgba(4, 120, 87, 0.16);
+
+      --tag-ctx-text: #1d4ed8;
+      --tag-ctx-bg: #eff6ff;
+      --tag-ctx-border: #bfdbfe;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.2s ease;
+    }
+
+    button, select, input {
+      font-family: inherit;
+    }
+
+    /* =========================================================================
+       2. 容器與頂部標題＋語言切換器
+       ========================================================================= */
+    .container {
+      width: 100%;
+      max-width: 1024px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .site-header {
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-light);
+      padding: 18px 0 16px;
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--accent);
+      background-color: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .site-title {
+      margin: 0;
+      font-size: clamp(1.2rem, 2.5vw, 1.55rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .site-subtitle {
+      margin: 4px 0 0;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    /* 頂部雙語切換器 */
+    .lang-switcher {
+      display: inline-flex;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .lang-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .lang-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .lang-btn.active {
+      background-color: var(--accent);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* =========================================================================
+       3. 置頂語音控制面板（手機版可收合）
+       ========================================================================= */
+    .controls-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+      padding: 12px 0;
+    }
+
+    .controls-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-stop {
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      border-color: var(--border-light);
+    }
+
+    .btn-stop:hover {
+      background-color: var(--danger-soft);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    .btn-outline {
+      background-color: var(--bg-surface);
+      color: var(--text-secondary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .btn-outline.active {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+
+    .btn-collapse {
+      background-color: transparent;
+      color: var(--text-secondary);
+      border: 1px solid var(--border-light);
+      padding: 7px 11px;
+      font-size: 0.8rem;
+    }
+
+    .btn-collapse:hover {
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .controls-settings {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .controls-settings.collapsed {
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      .controls-settings {
+        grid-template-columns: 1.5fr 1fr 1fr;
+        align-items: center;
+      }
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 7px 12px;
+    }
+
+    .control-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .voice-select {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      font-weight: 500;
+      outline: none;
+      cursor: pointer;
+      min-width: 0;
+    }
+
+    .range-input {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .range-value {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      min-width: 40px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* =========================================================================
+       4. 10 大領域分頁列（手機橫向平滑捲動、電腦整齊換行）
+       ========================================================================= */
+    .tabs-section {
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-light);
+      padding: 12px 0;
+    }
+
+    .tabs-nav {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+
+    .tabs-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      .tabs-nav {
+        flex-wrap: wrap;
+        overflow-x: visible;
+      }
+    }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      background-color: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover {
+      background-color: var(--bg-hover);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .tab-btn.active {
+      background-color: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      box-shadow: 0 2px 8px var(--accent-ring);
+    }
+
+    .tab-num {
+      font-size: 0.75rem;
+      opacity: 0.78;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* =========================================================================
+       5. 分類橫幅與句子卡片清單
+       ========================================================================= */
+    .main-content {
+      flex: 1;
+      padding: 20px 0 44px;
+    }
+
+    .category-banner {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .category-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .category-heading {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .category-en {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .subtags-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .subtag-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .subtag-pill {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--accent);
+      background-color: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .playback-status {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background-color: var(--bg-subtle);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .cards-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .sentence-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 15px 18px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sentence-card:hover {
+      border-color: var(--accent-border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .sentence-card.playing {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+      box-shadow: 0 0 0 3px var(--accent-ring);
+    }
+
+    .card-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      min-width: 0;
+      flex: 1;
+      cursor: pointer;
+    }
+
+    .num-badge {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background-color: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-variant-numeric: tabular-nums;
+      transition: all 0.18s ease;
+    }
+
+    .sentence-card.playing .num-badge {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .card-body {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .tags-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .grammar-tag {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--accent);
+      background-color: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 1px 8px;
+      border-radius: 6px;
+    }
+
+    .context-tag {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--tag-ctx-text);
+      background-color: var(--tag-ctx-bg);
+      border: 1px solid var(--tag-ctx-border);
+      padding: 1px 8px;
+      border-radius: 6px;
+    }
+
+    .target-text {
+      margin: 0;
+      font-size: clamp(1.08rem, 2.2vw, 1.26rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+      transition: filter 0.2s ease, color 0.18s ease;
+    }
+
+    .sentence-card.playing .target-text {
+      color: var(--accent-hover);
+    }
+
+    /* 日文假名與羅馬拼音輔助行 */
+    .ja-phonetics {
+      margin: 3px 0 0;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 10px;
+      transition: filter 0.2s ease;
+    }
+
+    .ja-kana {
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .ja-romaji {
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* 盲聽模式：模糊目標語與拼音，移入或點擊該卡片才顯示 */
+    body.blind-mode .target-text,
+    body.blind-mode .ja-phonetics {
+      filter: blur(7px);
+      user-select: none;
+    }
+
+    body.blind-mode .sentence-card:hover .target-text,
+    body.blind-mode .sentence-card.revealed .target-text,
+    body.blind-mode .sentence-card:hover .ja-phonetics,
+    body.blind-mode .sentence-card.revealed .ja-phonetics {
+      filter: blur(0);
+    }
+
+    .zh-text {
+      margin: 5px 0 0;
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    /* 卡片右側操作區：單句循環 + 播放 */
+    .card-actions {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border-light);
+      background-color: var(--bg-subtle);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .icon-btn:hover {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+
+    .icon-btn.playing {
+      background-color: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .icon-btn.loop-active {
+      background-color: var(--amber-soft);
+      color: var(--amber);
+      border-color: var(--amber-border);
+    }
+
+    @keyframes wave {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+
+    .wave-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 14px;
+    }
+
+    .wave-bars span {
+      width: 3px;
+      height: 14px;
+      border-radius: 99px;
+      background-color: currentColor;
+      animation: wave 0.85s ease-in-out infinite;
+      transform-origin: bottom;
+    }
+
+    .wave-bars span:nth-child(2) { animation-delay: 0.15s; }
+    .wave-bars span:nth-child(3) { animation-delay: 0.3s; }
+
+    /* =========================================================================
+       6. 警告橫幅、Toast 與頁尾
+       ========================================================================= */
+    .warning-banner {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background-color: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: var(--amber);
+      font-size: 0.84rem;
+      font-weight: 500;
+    }
+
+    .warning-banner.show {
+      display: block;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background-color: var(--text-primary);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border-light);
+      background-color: var(--bg-surface);
+      padding: 16px 0;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      .sentence-card {
+        padding: 13px 14px;
+        gap: 10px;
+      }
+      .card-left {
+        gap: 10px;
+      }
+      .num-badge {
+        width: 30px;
+        height: 30px;
+        font-size: 0.8rem;
+      }
+      .icon-btn {
+        width: 35px;
+        height: 35px;
+      }
+    }
+  </style>
+</head>
+<body data-lang="ja">
+
+  <!-- 頂部標題與語言切換器 -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div>
+        <div class="badge" id="header-badge">Tim Ferriss 12 Core Sentences • 日本語 (ja-JP)</div>
+        <h1 class="site-title">蒂姆·費里斯 12 核心句型｜多語 10 大領域語音練習</h1>
+        <p class="site-subtitle">10 大主題 × 12 句型 ＝ 120 句日文 ＋ 120 句印尼語高頻聽說訓練</p>
+      </div>
+
+      <!-- 一鍵語言切換器 -->
+      <div class="lang-switcher" role="group" aria-label="切換練習語言">
+        <button type="button" id="lang-btn-ja" class="lang-btn active" onclick="switchLanguage('ja')">
+          <span>🇯🇵</span>
+          <span>日文（日本語）</span>
+        </button>
+        <button type="button" id="lang-btn-id" class="lang-btn" onclick="switchLanguage('id')">
+          <span>🇮🇩</span>
+          <span>印尼語（Bahasa Indonesia）</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 置頂語音控制面板（手機版可收合） -->
+  <section class="controls-bar" aria-label="語音控制面板">
+    <div class="container">
+      <div class="controls-top-row">
+        <div class="btn-group">
+          <button type="button" id="btn-play-all" class="btn btn-primary" onclick="playAll()">
+            <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M6.3 2.84A1.5 1.5 0 004 4.11v11.78a1.5 1.5 0 002.3 1.27l9.34-5.89a1.5 1.5 0 000-2.54L6.3 2.84z" />
+            </svg>
+            <span>連續播放本組</span>
+          </button>
+
+          <button type="button" id="btn-stop" class="btn btn-stop" onclick="stopPlayback()">
+            <svg width="13" height="13" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <rect x="4" y="4" width="12" height="12" rx="2" />
+            </svg>
+            <span>停止</span>
+          </button>
+
+          <button type="button" id="btn-blind" class="btn btn-outline" onclick="toggleBlindMode()">
+            <span>盲聽模式：關</span>
+          </button>
+
+          <button type="button" id="btn-phonetics" class="btn btn-outline active" onclick="togglePhonetics()">
+            <span>假名／羅馬音：開</span>
+          </button>
+
+          <button type="button" id="btn-copy" class="btn btn-outline" onclick="copyCurrentCategory()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>複製本組句子</span>
+          </button>
+        </div>
+
+        <button type="button" id="btn-collapse" class="btn btn-collapse" onclick="toggleSettingsPanel()" aria-expanded="true">
+          <span id="collapse-label">收合語音設定 ▲</span>
+        </button>
+      </div>
+
+      <!-- 語音、語速、停頓設定列 -->
+      <div id="controls-settings" class="controls-settings">
+        <div class="control-group">
+          <label for="voice-select" class="control-label" id="voice-label">日文語音</label>
+          <select id="voice-select" class="voice-select" aria-label="選擇朗讀語音">
+            <option value="">載入系統語音中...</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="rate-slider" class="control-label">語速</label>
+          <input id="rate-slider" class="range-input" type="range" min="0.6" max="1.4" step="0.05" value="0.95" />
+          <span id="rate-value" class="range-value">0.95x</span>
+        </div>
+
+        <div class="control-group">
+          <label for="pause-slider" class="control-label">句間停頓</label>
+          <input id="pause-slider" class="range-input" type="range" min="0.5" max="3.0" step="0.1" value="1.2" />
+          <span id="pause-value" class="range-value">1.2s</span>
+        </div>
+      </div>
+
+      <div id="warning-banner" class="warning-banner" role="alert"></div>
+    </div>
+  </section>
+
+  <!-- 10 大領域分頁列 -->
+  <section class="tabs-section" aria-label="10 大領域分類">
+    <div class="container">
+      <nav class="tabs-nav" id="tabs-nav" role="tablist">
+        <!-- 由 JS 動態生成 10 個分頁 -->
+      </nav>
+    </div>
+  </section>
+
+  <!-- 句子卡片主內容區 -->
+  <main class="main-content">
+    <div class="container">
+      <div class="category-banner">
+        <div class="category-title-wrap">
+          <h2 id="category-heading" class="category-heading"></h2>
+          <div id="subtags-row" class="subtags-row"></div>
+        </div>
+        <div id="playback-status" class="playback-status">點擊任一卡片即可發音</div>
+      </div>
+
+      <div id="cards-list" class="cards-list"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      純前端零依賴・可直接部署至 GitHub Pages・支援 Web Speech API（ja-JP / id-ID）
+    </div>
+  </footer>
+
+  <!-- 輕量提示 Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // =========================================================================
+    // 1. 12 個固定核心語法結構標籤
+    // =========================================================================
+    const GRAMMAR_TAGS = [
+      "主詞＋be＋形容詞",
+      "所有格用法",
+      "雙受詞（人＋物）",
+      "第一人稱複數＋受格",
+      "三單動詞＋it to 人",
+      "雙代名詞語序",
+      "是非問句倒裝",
+      "名詞與動詞複數",
+      "情態助動詞 must",
+      "不定詞 want to",
+      "未來式＋時間副詞",
+      "否定助動詞 can't"
+    ];
+
+    // =========================================================================
+    // 2. 完整 10 大領域 × 12 句（120 句日文 + 120 句印尼語）
+    // =========================================================================
+    const CATEGORIES = [
+      {
+        id: "core",
+        num: "0",
+        label: "核心解構",
+        enLabel: "Core 12",
+        subtags: ["蒂姆·費里斯 12 句語言解構原型"],
+        sentences: [
+          {
+            ctx: "原型", zh: "那顆蘋果是紅色的。",
+            ja: "そのりんごは赤いです。", kana: "そのりんごはあかいです。", romaji: "Sono ringo wa akai desu.",
+            id: "Apel itu merah."
+          },
+          {
+            ctx: "原型", zh: "這是約翰的蘋果。",
+            ja: "それはジョンのりんごです。", kana: "それはじょんのりんごです。", romaji: "Sore wa Jon no ringo desu.",
+            id: "Ini adalah apel milik John."
+          },
+          {
+            ctx: "原型", zh: "我給約翰那顆蘋果。",
+            ja: "私はジョンにそのりんごをあげます。", kana: "わたしはじょんにそのりんごをあげます。", romaji: "Watashi wa Jon ni sono ringo o agemasu.",
+            id: "Saya memberi John apel itu."
+          },
+          {
+            ctx: "原型", zh: "我們給他那顆蘋果。",
+            ja: "私たちは彼にそのりんごをあげます。", kana: "わたしたちはかれにそのりんごをあげます。", romaji: "Watashitachi wa kare ni sono ringo o agemasu.",
+            id: "Kami memberinya apel itu."
+          },
+          {
+            ctx: "原型", zh: "他把它給約翰。",
+            ja: "彼はそれをジョンにあげます。", kana: "かれはそれをじょんにあげます。", romaji: "Kare wa sore o Jon ni agemasu.",
+            id: "Dia memberikannya kepada John."
+          },
+          {
+            ctx: "原型", zh: "她把它給他。",
+            ja: "彼女はそれを彼にあげます。", kana: "かのじょはそれをかれにあげます。", romaji: "Kanojo wa sore o kare ni agemasu.",
+            id: "Dia memberikannya kepadanya."
+          },
+          {
+            ctx: "原型", zh: "那顆蘋果是紅色的嗎？",
+            ja: "そのりんごは赤いですか？", kana: "そのりんごはあかいですか？", romaji: "Sono ringo wa akai desu ka?",
+            id: "Apakah apel itu merah?"
+          },
+          {
+            ctx: "原型", zh: "那些蘋果是紅色的。",
+            ja: "それらのりんごは赤いです。", kana: "それらのりんごはあかいです。", romaji: "Sorera no ringo wa akai desu.",
+            id: "Apel-apel itu merah."
+          },
+          {
+            ctx: "原型", zh: "我必須把它給他。",
+            ja: "私はそれを彼にあげなければなりません。", kana: "わたしはそれをかれにあげなければなりません。", romaji: "Watashi wa sore o kare ni agenakereba narimasen.",
+            id: "Saya harus memberikannya kepadanya."
+          },
+          {
+            ctx: "原型", zh: "我想把它給她。",
+            ja: "私はそれを彼女にあげたいです。", kana: "わたしはそれをかのじょにあげたいです。", romaji: "Watashi wa sore o kanojo ni agetai desu.",
+            id: "Saya ingin memberikannya kepadanya."
+          },
+          {
+            ctx: "原型", zh: "我明天就會知道了。",
+            ja: "私は明日分かります。", kana: "わたしはあしたわかります。", romaji: "Watashi wa ashita wakarimasu.",
+            id: "Saya akan tahu besok."
+          },
+          {
+            ctx: "原型", zh: "我不能吃那顆蘋果。",
+            ja: "私はそのりんごを食べられません。", kana: "わたしはそのりんごをたべられません。", romaji: "Watashi wa sono ringo o taberaremasen.",
+            id: "Saya tidak bisa makan apel itu."
+          }
+        ]
+      },
+      {
+        id: "daily",
+        num: "1",
+        label: "日常生活與起居",
+        enLabel: "Daily Life & Home",
+        subtags: ["居家與家務", "飲食與餐飲", "天氣與季節"],
+        sentences: [
+          {
+            ctx: "居家家務", zh: "廚房很乾淨。",
+            ja: "台所はきれいです。", kana: "だいどころはきれいです。", romaji: "Daidokoro wa kirei desu.",
+            id: "Dapur itu bersih."
+          },
+          {
+            ctx: "天氣季節", zh: "這是媽媽的雨傘。",
+            ja: "それは母の傘です。", kana: "それはははのかさです。", romaji: "Sore wa haha no kasa desu.",
+            id: "Ini adalah payung milik Ibu."
+          },
+          {
+            ctx: "飲食餐飲", zh: "我把菜單遞給爸爸。",
+            ja: "私は父にメニューを渡します。", kana: "わたしはちちにめにゅーをわたします。", romaji: "Watashi wa chichi ni menyuu o watashimasu.",
+            id: "Saya menyerahkan menu itu kepada Ayah."
+          },
+          {
+            ctx: "飲食餐飲", zh: "我們把鹽巴遞給他。",
+            ja: "私たちは彼に塩を渡します。", kana: "わたしたちはかれにしおをわたします。", romaji: "Watashitachi wa kare ni shio o watashimasu.",
+            id: "Kami mengoper garam itu kepadanya."
+          },
+          {
+            ctx: "飲食餐飲", zh: "他把它遞給媽媽。",
+            ja: "彼はそれを母に渡します。", kana: "かれはそれをははにわたします。", romaji: "Kare wa sore o haha ni watashimasu.",
+            id: "Dia mengopernya kepada Ibu."
+          },
+          {
+            ctx: "居家家務", zh: "她把它遞給他。",
+            ja: "彼女はそれを彼に渡します。", kana: "かのじょはそれをかれにわたします。", romaji: "Kanojo wa sore o kare ni watashimasu.",
+            id: "Dia menyerahkannya kepadanya."
+          },
+          {
+            ctx: "天氣季節", zh: "天氣很潮濕嗎？",
+            ja: "天気は蒸し暑いですか？", kana: "てんきはむしあついですか？", romaji: "Tenki wa mushiatsui desu ka?",
+            id: "Apakah cuacanya lembap?"
+          },
+          {
+            ctx: "居家家務", zh: "碗盤都乾了。",
+            ja: "お皿は乾いています。", kana: "おさらはかわいています。", romaji: "Osara wa kawaite imasu.",
+            id: "Piring-piring itu sudah kering."
+          },
+          {
+            ctx: "鄰里互動", zh: "我必須把它還給他。",
+            ja: "私はそれを彼に返さなければなりません。", kana: "わたしはそれをかれにかえさなければなりません。", romaji: "Watashi wa sore o kare ni kaesanakereba narimasen.",
+            id: "Saya harus mengembalikannya kepadanya."
+          },
+          {
+            ctx: "飲食餐飲", zh: "我想把這道菜端給她。",
+            ja: "私はそれを彼女に出したいです。", kana: "わたしはそれをかのじょにだしたいです。", romaji: "Watashi wa sore o kanojo ni dashitai desu.",
+            id: "Saya ingin menyajikannya kepadanya."
+          },
+          {
+            ctx: "居家家務", zh: "我明天要打掃。",
+            ja: "私は明日掃除します。", kana: "わたしはあしたそうじします。", romaji: "Watashi wa ashita souji shimasu.",
+            id: "Saya akan bersih-bersih besok."
+          },
+          {
+            ctx: "水電修繕", zh: "我修不好水龍頭。",
+            ja: "私は蛇口を直せません。", kana: "わたしはじゃぐちをなおせません。", romaji: "Watashi wa jaguchi o naosemasen.",
+            id: "Saya tidak bisa memperbaiki keran itu."
+          }
+        ]
+      },
+      {
+        id: "social",
+        num: "2",
+        label: "社交與人際互動",
+        enLabel: "Social & Relationships",
+        subtags: ["基礎社交", "人際與家庭", "節慶與文化"],
+        sentences: [
+          {
+            ctx: "節慶文化", zh: "這場派對很熱鬧。",
+            ja: "パーティーは賑やかです。", kana: "ぱーてぃーはにぎやかです。", romaji: "Paatii wa nigiyaka desu.",
+            id: "Pesta itu meriah."
+          },
+          {
+            ctx: "送禮禮儀", zh: "這是麗莎的禮物。",
+            ja: "それはリサのプレゼントです。", kana: "それはりさのぷれぜんとです。", romaji: "Sore wa Risa no purezento desu.",
+            id: "Ini adalah hadiah milik Lisa."
+          },
+          {
+            ctx: "邀約婉拒", zh: "我寄給馬克邀請函。",
+            ja: "私はマークに招待状を送ります。", kana: "わたしはまーくにしょうたいじょうをおくります。", romaji: "Watashi wa Maaku ni shoutaijou o okurimasu.",
+            id: "Saya mengirim Mark undangan itu."
+          },
+          {
+            ctx: "節慶文化", zh: "我們給他這張卡片。",
+            ja: "私たちは彼にカードをあげます。", kana: "わたしたちはかれにかーどをあげます。", romaji: "Watashitachi wa kare ni kaado o agemasu.",
+            id: "Kami memberinya kartu itu."
+          },
+          {
+            ctx: "人際家庭", zh: "他把它寄給安娜。",
+            ja: "彼はそれをアンナに送ります。", kana: "かれはそれをあんなにおくります。", romaji: "Kare wa sore o Anna ni okurimasu.",
+            id: "Dia mengirimkannya kepada Anna."
+          },
+          {
+            ctx: "節慶文化", zh: "她把它寄給他。",
+            ja: "彼女はそれを彼に送ります。", kana: "かのじょはそれをかれにおくります。", romaji: "Kanojo wa sore o kare ni okurimasu.",
+            id: "Dia mengirimkannya kepadanya."
+          },
+          {
+            ctx: "基礎社交", zh: "主人親切嗎？",
+            ja: "主催者は親切ですか？", kana: "しゅさいしゃはしんせつですか？", romaji: "Shusaisha wa shinsetsu desu ka?",
+            id: "Apakah tuan rumahnya ramah?"
+          },
+          {
+            ctx: "節慶文化", zh: "賓客們都很開心。",
+            ja: "お客様たちは楽しんでいます。", kana: "おきゃくさまたちはたのしんでいます。", romaji: "Okyakusamatachi wa tanoshinde imasu.",
+            id: "Para tamu itu senang."
+          },
+          {
+            ctx: "人際家庭", zh: "我必須向他解釋這件事。",
+            ja: "私はそれを彼に説明しなければなりません。", kana: "わたしはそれをかれにせつめいしなければなりません。", romaji: "Watashi wa sore o kare ni setsumei shinakereba narimasen.",
+            id: "Saya harus menjelaskannya kepadanya."
+          },
+          {
+            ctx: "基礎社交", zh: "我想把它介紹給她。",
+            ja: "私はそれを彼女に紹介したいです。", kana: "わたしはそれをかのじょにしょうかいしたいです。", romaji: "Watashi wa sore o kanojo ni shoukai shitai desu.",
+            id: "Saya ingin memperkenalkannya kepadanya."
+          },
+          {
+            ctx: "道謝道歉", zh: "我明天會去道歉。",
+            ja: "私は明日謝ります。", kana: "わたしはあしたあやまります。", romaji: "Watashi wa ashita ayamarimasu.",
+            id: "Saya akan meminta maaf besok."
+          },
+          {
+            ctx: "邀約婉拒", zh: "我無法接受這個邀約。",
+            ja: "私はその誘いを受けられません。", kana: "わたしはそのさそいをうけられません。", romaji: "Watashi wa sono sasoi o ukeraremasen.",
+            id: "Saya tidak bisa menerima tawaran itu."
+          }
+        ]
+      },
+      {
+        id: "work",
+        num: "3",
+        label: "職場與商業",
+        enLabel: "Work & Business",
+        subtags: ["求職與面試", "辦公室日常", "商務與產業"],
+        sentences: [
+          {
+            ctx: "辦公室日常", zh: "簡報已經準備好了。",
+            ja: "資料の準備はできています。", kana: "しりょうのじゅんびはできています。", romaji: "Shiryou no junbi wa dekite imasu.",
+            id: "Presentasi itu sudah siap."
+          },
+          {
+            ctx: "商務產業", zh: "這是莎拉的提案。",
+            ja: "それはサラの提案書です。", kana: "それはさらのていあんしょです。", romaji: "Sore wa Sara no teiansho desu.",
+            id: "Ini adalah proposal milik Sarah."
+          },
+          {
+            ctx: "商務產業", zh: "我把報價單寄給客戶。",
+            ja: "私は顧客に見積書を送ります。", kana: "わたしはこきゃくにみつもりしょをおくります。", romaji: "Watashi wa kokyaku ni mitsumorisho o okurimasu.",
+            id: "Saya mengirim klien penawaran harga itu."
+          },
+          {
+            ctx: "辦公室日常", zh: "我們授予他存取權限。",
+            ja: "私たちは彼にアクセス権を付与します。", kana: "わたしたちはかれにあくせすけんをふよします。", romaji: "Watashitachi wa kare ni akusesuken o fuyo shimasu.",
+            id: "Kami memberinya akses itu."
+          },
+          {
+            ctx: "辦公室日常", zh: "他把它轉寄給總監。",
+            ja: "彼はそれを部長に転送します。", kana: "かれはそれをぶちょうにてんそうします。", romaji: "Kare wa sore o buchou ni tensou shimasu.",
+            id: "Dia meneruskannya kepada direktur."
+          },
+          {
+            ctx: "團隊協作", zh: "她把任務指派給他。",
+            ja: "彼女はそれを彼に割り当てます。", kana: "かのじょはそれをかれにわりあてます。", romaji: "Kanojo wa sore o kare ni wariatemasu.",
+            id: "Dia menugaskannya kepadanya."
+          },
+          {
+            ctx: "商務產業", zh: "預算核准了嗎？",
+            ja: "予算は承認されましたか？", kana: "よさんはしょうにんされましたか？", romaji: "Yosan wa shounin saremashita ka?",
+            id: "Apakah anggarannya sudah disetujui?"
+          },
+          {
+            ctx: "商務產業", zh: "這些指標數據很紮實。",
+            ja: "指標は堅調です。", kana: "しひょうはけんちょうです。", romaji: "Shihyou wa kenchou desu.",
+            id: "Angka-angka metrik itu solid."
+          },
+          {
+            ctx: "談判簽約", zh: "我必須把它提交給法務。",
+            ja: "私はそれを法務に提出しなければなりません。", kana: "わたしはそれをほうむにていしゅつしなければなりません。", romaji: "Watashi wa sore o houmu ni teishutsu shinakereba narimasen.",
+            id: "Saya harus menyerahkannya ke bagian hukum."
+          },
+          {
+            ctx: "簡報發表", zh: "我想向她提案這個構想。",
+            ja: "私はそれを彼女に提案したいです。", kana: "わたしはそれをかのじょにていあんしたいです。", romaji: "Watashi wa sore o kanojo ni teian shitai desu.",
+            id: "Saya ingin mempresentasikannya kepadanya."
+          },
+          {
+            ctx: "辦公室日常", zh: "我明天就會確認。",
+            ja: "私は明日確認します。", kana: "わたしはあしたかくにんします。", romaji: "Watashi wa ashita kakunin shimasu.",
+            id: "Saya akan mengonfirmasinya besok."
+          },
+          {
+            ctx: "商務產業", zh: "我無法核准這個折扣。",
+            ja: "私はその割引を承認できません。", kana: "わたしはそのわりびきをしょうにんできません。", romaji: "Watashi wa sono waribiki o shounin dekimasen.",
+            id: "Saya tidak bisa menyetujui diskon itu."
+          }
+        ]
+      },
+      {
+        id: "travel",
+        num: "4",
+        label: "旅遊與交通",
+        enLabel: "Travel & Transportation",
+        subtags: ["交通移動", "住宿與景點", "突發狀況"],
+        sentences: [
+          {
+            ctx: "交通移動", zh: "班機延誤了。",
+            ja: "飛行機は遅れています。", kana: "ひこうきはおくれています。", romaji: "Hikouki wa okurete imasu.",
+            id: "Penerbangan itu ditunda."
+          },
+          {
+            ctx: "突發狀況", zh: "這是大衛的護照。",
+            ja: "それはデイビッドのパスポートです。", kana: "それはでいびっどのぱすぽーとです。", romaji: "Sore wa Deibiddo no pasupooto desu.",
+            id: "Ini adalah paspor milik David."
+          },
+          {
+            ctx: "交通移動", zh: "我把機票給地勤人員看。",
+            ja: "私は係員にチケットを見せます。", kana: "わたしはかかりいんにちけっとをみせます。", romaji: "Watashi wa kakariin ni chiketto o misemasu.",
+            id: "Saya menunjukkan tiket itu kepada petugas."
+          },
+          {
+            ctx: "問路指路", zh: "我們給他那張地圖。",
+            ja: "私たちは彼に地図をあげます。", kana: "わたしたちはかれにちずをあげます。", romaji: "Watashitachi wa kare ni chizu o agemasu.",
+            id: "Kami memberinya peta itu."
+          },
+          {
+            ctx: "交通移動", zh: "他把它交給司機。",
+            ja: "彼はそれを運転手に渡します。", kana: "かれはそれをうんてんしゅにわたします。", romaji: "Kare wa sore o untenshu ni watashimasu.",
+            id: "Dia menyerahkannya kepada sopir."
+          },
+          {
+            ctx: "住宿景點", zh: "她把它遞給他。",
+            ja: "彼女はそれを彼に渡します。", kana: "かのじょはそれをかれにわたします。", romaji: "Kanojo wa sore o kare ni watashimasu.",
+            id: "Dia mengopernya kepadanya."
+          },
+          {
+            ctx: "住宿景點", zh: "房間準備好了嗎？",
+            ja: "部屋の準備はできていますか？", kana: "へやのじゅんびはできていますか？", romaji: "Heya no junbi wa dekite imasu ka?",
+            id: "Apakah kamarnya sudah siap?"
+          },
+          {
+            ctx: "交通移動", zh: "這些行李很重。",
+            ja: "荷物は重いです。", kana: "にもつはおもいです。", romaji: "Nimotsu wa omoi desu.",
+            id: "Tas-tas itu berat."
+          },
+          {
+            ctx: "突發狀況", zh: "我必須向他通報這件事。",
+            ja: "私はそれを彼に報告しなければなりません。", kana: "わたしはそれをかれにほうこくしなければなりません。", romaji: "Watashi wa sore o kare ni houkoku shinakereba narimasen.",
+            id: "Saya harus melaporkannya kepadanya."
+          },
+          {
+            ctx: "觀光導覽", zh: "我想把它拿給她看。",
+            ja: "私はそれを彼女に見せたいです。", kana: "わたしはそれをかのじょにみせたいです。", romaji: "Watashi wa sore o kanojo ni misetai desu.",
+            id: "Saya ingin menunjukkannya kepadanya."
+          },
+          {
+            ctx: "交通移動", zh: "我明天就要出發了。",
+            ja: "私は明日出発します。", kana: "わたしはあしたしゅっぱつします。", romaji: "Watashi wa ashita shuppatsu shimasu.",
+            id: "Saya akan berangkat besok."
+          },
+          {
+            ctx: "突發狀況", zh: "我找不到登機門。",
+            ja: "私は搭乗口を見つけられません。", kana: "わたしはとうじょうぐちをみつけられません。", romaji: "Watashi wa toujouguchi o mitsukeraremasen.",
+            id: "Saya tidak bisa menemukan gerbang keberangkatan."
+          }
+        ]
+      },
+      {
+        id: "shopping",
+        num: "5",
+        label: "購物與消費理財",
+        enLabel: "Shopping & Finance",
+        subtags: ["實體與網路購物", "銀行與理財"],
+        sentences: [
+          {
+            ctx: "實體網購", zh: "這件外套很貴。",
+            ja: "そのジャケットは高いです。", kana: "そのじゃけっとはたかいです。", romaji: "Sono jaketto wa takai desu.",
+            id: "Jaket itu mahal."
+          },
+          {
+            ctx: "退換貨", zh: "這是凱文的收據。",
+            ja: "それはケビンのレシートです。", kana: "それはけびんのれしーとです。", romaji: "Sore wa Kebin no reshiito desu.",
+            id: "Ini adalah struk milik Kevin."
+          },
+          {
+            ctx: "結帳付款", zh: "我把卡片遞給收銀員。",
+            ja: "私は店員にカードを渡します。", kana: "わたしはてんいんにかーどをわたします。", romaji: "Watashi wa ten'in ni kaado o watashimasu.",
+            id: "Saya menyerahkan kartu itu kepada kasir."
+          },
+          {
+            ctx: "殺價折扣", zh: "我們給他看折價券。",
+            ja: "私たちは彼にクーポンを見せます。", kana: "わたしたちはかれにくーぽんをみせます。", romaji: "Watashitachi wa kare ni kuupon o misemasu.",
+            id: "Kami menunjukkan kupon itu kepadanya."
+          },
+          {
+            ctx: "銀行理財", zh: "他把它交給銀行櫃員。",
+            ja: "彼はそれを窓口係に渡します。", kana: "かれはそれをまどぐちがかりにわたします。", romaji: "Kare wa sore o madoguchigakari ni watashimasu.",
+            id: "Dia menyerahkannya kepada teller bank."
+          },
+          {
+            ctx: "退換貨", zh: "她把款項退給他。",
+            ja: "彼女はそれを彼に返金します。", kana: "かのじょはそれをかれにへんきんします。", romaji: "Kanojo wa sore o kare ni henkin shimasu.",
+            id: "Dia mengembalikan uangnya kepadanya."
+          },
+          {
+            ctx: "實體網購", zh: "這件商品有貨嗎？",
+            ja: "その商品は在庫がありますか？", kana: "そのしょうひんはざいこがありますか？", romaji: "Sono shouhin wa zaiko ga arimasu ka?",
+            id: "Apakah barang itu tersedia?"
+          },
+          {
+            ctx: "銀行理財", zh: "這些利率／匯率很低。",
+            ja: "金利は低いです。", kana: "きんりはひくいです。", romaji: "Kinri wa hikui desu.",
+            id: "Suku bunganya rendah."
+          },
+          {
+            ctx: "銀行理財", zh: "我必須把這筆錢付給他。",
+            ja: "私はそれを彼に支払わなければなりません。", kana: "わたしはそれをかれにしはらわなければなりません。", romaji: "Watashi wa sore o kare ni shiharawanakereba narimasen.",
+            id: "Saya harus membayarnya kepadanya."
+          },
+          {
+            ctx: "網路購物", zh: "我想把它寄給她。",
+            ja: "私はそれを彼女に発送したいです。", kana: "わたしはそれをかのじょにはっそうしたいです。", romaji: "Watashi wa sore o kanojo ni hassou shitai desu.",
+            id: "Saya ingin mengirimkannya kepadanya."
+          },
+          {
+            ctx: "銀行理財", zh: "我明天就要開始投資。",
+            ja: "私は明日投資します。", kana: "わたしはあしたとうしします。", romaji: "Watashi wa ashita toushi shimasu.",
+            id: "Saya akan berinvestasi besok."
+          },
+          {
+            ctx: "實體網購", zh: "我買不起這支手錶。",
+            ja: "私はその時計を買えません。", kana: "わたしはそのとけいをかえません。", romaji: "Watashi wa sono tokei o kaemasen.",
+            id: "Saya tidak mampu membeli jam tangan itu."
+          }
+        ]
+      },
+      {
+        id: "health",
+        num: "6",
+        label: "醫療與健康",
+        enLabel: "Health & Wellness",
+        subtags: ["就醫與藥局", "運動與保健"],
+        sentences: [
+          {
+            ctx: "就醫藥局", zh: "燒得很高。",
+            ja: "熱が高いです。", kana: "ねつがたかいです。", romaji: "Netsu ga takai desu.",
+            id: "Demamnya tinggi."
+          },
+          {
+            ctx: "就醫藥局", zh: "這是艾瑪的處方箋。",
+            ja: "それはエマの処方箋です。", kana: "それはえまのしょほうせんです。", romaji: "Sore wa Ema no shohousen desu.",
+            id: "Ini adalah resep milik Emma."
+          },
+          {
+            ctx: "預約掛號", zh: "我把表格交給護理師。",
+            ja: "私は看護師に問診票を渡します。", kana: "わたしはかんごしにもんしんひょうをわたします。", romaji: "Watashi wa kangoshi ni monshinhyou o watashimasu.",
+            id: "Saya memberikan formulir itu kepada perawat."
+          },
+          {
+            ctx: "描述症狀", zh: "我們告訴他症狀。",
+            ja: "私たちは彼に症状を伝えます。", kana: "わたしたちはかれにしょうじょうをつたえます。", romaji: "Watashitachi wa kare ni shoujou o tsutaemasu.",
+            id: "Kami memberitahunya gejala-gejalanya."
+          },
+          {
+            ctx: "就醫藥局", zh: "他把它交給醫生。",
+            ja: "彼はそれを医師に渡します。", kana: "かれはそれをいしにわたします。", romaji: "Kare wa sore o ishi ni watashimasu.",
+            id: "Dia menyerahkannya kepada dokter."
+          },
+          {
+            ctx: "聽懂醫囑", zh: "她向他解釋這件事。",
+            ja: "彼女はそれを彼に説明します。", kana: "かのじょはそれをかれにせつめいします。", romaji: "Kanojo wa sore o kare ni setsumei shimasu.",
+            id: "Dia menjelaskannya kepadanya."
+          },
+          {
+            ctx: "預約掛號", zh: "診所有開嗎？",
+            ja: "クリニックは開いていますか？", kana: "くりにっくはあいていますか？", romaji: "Kurinikku wa aite imasu ka?",
+            id: "Apakah kliniknya buka?"
+          },
+          {
+            ctx: "運動保健", zh: "肌肉很痠痛。",
+            ja: "筋肉が痛いです。", kana: "きんにくがいたいです。", romaji: "Kinniku ga itai desu.",
+            id: "Otot-ototnya pegal."
+          },
+          {
+            ctx: "描述症狀", zh: "我必須向他描述這個症狀。",
+            ja: "私はそれを彼に説明しなければなりません。", kana: "わたしはそれをかれにせつめいしなければなりません。", romaji: "Watashi wa sore o kare ni setsumei shinakereba narimasen.",
+            id: "Saya harus menggambarkannya kepadanya."
+          },
+          {
+            ctx: "運動保健", zh: "我想把這個推薦給她。",
+            ja: "私はそれを彼女に勧めたいです。", kana: "わたしはそれをかのじょにすすめたいです。", romaji: "Watashi wa sore o kanojo ni susumetai desu.",
+            id: "Saya ingin merekomendasikannya kepadanya."
+          },
+          {
+            ctx: "壓力調適", zh: "我明天要好好休息。",
+            ja: "私は明日休みます。", kana: "わたしはあしたやすみます。", romaji: "Watashi wa ashita yasumimasu.",
+            id: "Saya akan beristirahat besok."
+          },
+          {
+            ctx: "藥局買藥", zh: "我吞不下這顆藥丸。",
+            ja: "私はその錠剤を飲み込めません。", kana: "わたしはそのじょうざいをのみこめません。", romaji: "Watashi wa sono jouzai o nomikomemasen.",
+            id: "Saya tidak bisa menelan pil itu."
+          }
+        ]
+      },
+      {
+        id: "education",
+        num: "7",
+        label: "教育與學術",
+        enLabel: "Education & Academic",
+        subtags: ["校園生活", "學術研究"],
+        sentences: [
+          {
+            ctx: "校園生活", zh: "這場考試很難。",
+            ja: "その試験は難しいです。", kana: "そのしけんはむずかしいです。", romaji: "Sono shiken wa muzukashii desu.",
+            id: "Ujian itu sulit."
+          },
+          {
+            ctx: "學術研究", zh: "這是艾蜜莉的論文。",
+            ja: "それはエミリーの論文です。", kana: "それはえみりーのろんぶんです。", romaji: "Sore wa Emirii no ronbun desu.",
+            id: "Ini adalah tesis milik Emily."
+          },
+          {
+            ctx: "校園生活", zh: "我把教科書借給湯姆。",
+            ja: "私はトムに教科書を貸します。", kana: "わたしはとむにきょうかしょをかします。", romaji: "Watashi wa Tomu ni kyoukasho o kashimasu.",
+            id: "Saya meminjamkan buku teks itu kepada Tom."
+          },
+          {
+            ctx: "學術研究", zh: "我們給他看這份數據。",
+            ja: "私たちは彼にデータを見せます。", kana: "わたしたちはかれにでーたをみせます。", romaji: "Watashitachi wa kare ni deeta o misemasu.",
+            id: "Kami menunjukkan data itu kepadanya."
+          },
+          {
+            ctx: "學術研究", zh: "他把它交給教授。",
+            ja: "彼はそれを教授に提出します。", kana: "かれはそれをきょうじゅにていしゅつします。", romaji: "Kare wa sore o kyouju ni teishutsu shimasu.",
+            id: "Dia menyerahkannya kepada profesor."
+          },
+          {
+            ctx: "課堂討論", zh: "她把這段唸給他聽。",
+            ja: "彼女はそれを彼に読んであげます。", kana: "かのじょはそれをかれによんであげます。", romaji: "Kanojo wa sore o kare ni yonde agemasu.",
+            id: "Dia membacakannya untuknya."
+          },
+          {
+            ctx: "圖書館資源", zh: "圖書館安靜嗎？",
+            ja: "図書館は静かですか？", kana: "としょかんはしずかですか？", romaji: "Toshokan wa shizuka desu ka?",
+            id: "Apakah perpustakaannya tenang?"
+          },
+          {
+            ctx: "校園生活", zh: "這些筆記很清楚。",
+            ja: "そのノートは分かりやすいです。", kana: "そののーとはわかりやすいです。", romaji: "Sono nooto wa wakariyasui desu.",
+            id: "Catatan-catatan itu jelas."
+          },
+          {
+            ctx: "師生互動", zh: "我必須把它寄給他。",
+            ja: "私はそれを彼にメールしなければなりません。", kana: "わたしはそれをかれにめーるしなければなりません。", romaji: "Watashi wa sore o kare ni meeru shinakereba narimasen.",
+            id: "Saya harus mengirimkannya lewat email kepadanya."
+          },
+          {
+            ctx: "學術報告", zh: "我想向她發表這份報告。",
+            ja: "私はそれを彼女に発表したいです。", kana: "わたしはそれをかのじょにはっぴょうしたいです。", romaji: "Watashi wa sore o kanojo ni happyou shitai desu.",
+            id: "Saya ingin mempresentasikannya kepadanya."
+          },
+          {
+            ctx: "選課註冊", zh: "我明天要去註冊選課。",
+            ja: "私は明日履修登録をします。", kana: "わたしはあしたりしゅうとうろくをします。", romaji: "Watashi wa ashita rishuu touroku o shimasu.",
+            id: "Saya akan mendaftar besok."
+          },
+          {
+            ctx: "學術研究", zh: "我解不開這道方程式。",
+            ja: "私はその方程式を解けません。", kana: "わたしはそのほうていしきをとけません。", romaji: "Watashi wa sono houteishiki o tokemasen.",
+            id: "Saya tidak bisa memecahkan persamaan itu."
+          }
+        ]
+      },
+      {
+        id: "entertainment",
+        num: "8",
+        label: "娛樂、休閒與媒體",
+        enLabel: "Entertainment & Leisure",
+        subtags: ["影視與音樂", "運動與嗜好", "數位與社群"],
+        sentences: [
+          {
+            ctx: "影視音樂", zh: "這部電影很刺激。",
+            ja: "その映画はスリリングです。", kana: "そのえいがはすりりんぐです。", romaji: "Sono eiga wa suriringu desu.",
+            id: "Film itu menegangkan."
+          },
+          {
+            ctx: "攝影繪畫", zh: "這是里歐的相機。",
+            ja: "それはレオのカメラです。", kana: "それはれおのかめらです。", romaji: "Sore wa Reo no kamera desu.",
+            id: "Ini adalah kamera milik Leo."
+          },
+          {
+            ctx: "數位社群", zh: "我把連結傳給艾咪。",
+            ja: "私はエイミーにリンクを送ります。", kana: "わたしはえいみーにりんくをおくります。", romaji: "Watashi wa Eimii ni rinku o okurimasu.",
+            id: "Saya mengirim Amy tautan itu."
+          },
+          {
+            ctx: "運動嗜好", zh: "我們教他遊戲規則。",
+            ja: "私たちは彼にルールを教えます。", kana: "わたしたちはかれにるーるをおしえます。", romaji: "Watashitachi wa kare ni ruuru o oshiemasu.",
+            id: "Kami mengajarinya aturan mainnya."
+          },
+          {
+            ctx: "球類賽事", zh: "他把球傳給麥克。",
+            ja: "彼はそれをマイクにパスします。", kana: "かれはそれをまいくにぱすします。", romaji: "Kare wa sore o Maiku ni pasu shimasu.",
+            id: "Dia mengopernya kepada Mike."
+          },
+          {
+            ctx: "影視音樂", zh: "她把這部片推薦給他。",
+            ja: "彼女はそれを彼に勧めます。", kana: "かのじょはそれをかれにすすめます。", romaji: "Kanojo wa sore o kare ni susumemasu.",
+            id: "Dia merekomendasikannya kepadanya."
+          },
+          {
+            ctx: "影視音樂", zh: "這場演唱會是現場直播嗎？",
+            ja: "そのコンサートは生中継ですか？", kana: "そのこんさーとはなまちゅうけいですか？", romaji: "Sono konsaato wa namachuukei desu ka?",
+            id: "Apakah konser itu disiarkan langsung?"
+          },
+          {
+            ctx: "電玩遊戲", zh: "畫面非常清晰。",
+            ja: "グラフィックは鮮明です。", kana: "ぐらふぃっくはせんめいです。", romaji: "Gurafikku wa senmei desu.",
+            id: "Grafisnya sangat tajam."
+          },
+          {
+            ctx: "數位社群", zh: "我必須把它傳給他。",
+            ja: "私はそれを彼に送らなければなりません。", kana: "わたしはそれをかれにおくらなければなりません。", romaji: "Watashi wa sore o kare ni okuranakereba narimasen.",
+            id: "Saya harus mengirimkannya kepadanya."
+          },
+          {
+            ctx: "影視音樂", zh: "我想把這首歌唱給她聽。",
+            ja: "私はそれを彼女に歌いたいです。", kana: "わたしはそれをかのじょにうたいたいです。", romaji: "Watashi wa sore o kanojo ni utaitai desu.",
+            id: "Saya ingin menyanyikannya untuknya."
+          },
+          {
+            ctx: "戶外露營", zh: "我明天要去露營。",
+            ja: "私は明日キャンプに行きます。", kana: "わたしはあしたきゃんぷにいきます。", romaji: "Watashi wa ashita kyanpu ni ikimasu.",
+            id: "Saya akan berkemah besok."
+          },
+          {
+            ctx: "電玩遊戲", zh: "我過不了這一關。",
+            ja: "私はそのステージをクリアできません。", kana: "わたしはそのすてーじをくりあできません。", romaji: "Watashi wa sono suteeji o kuria dekimasen.",
+            id: "Saya tidak bisa melewati level itu."
+          }
+        ]
+      },
+      {
+        id: "society",
+        num: "9",
+        label: "公共事務與時事",
+        enLabel: "Society & Current Events",
+        subtags: ["公共服務", "新聞與議題"],
+        sentences: [
+          {
+            ctx: "新聞議題", zh: "這項政策很嚴格。",
+            ja: "その政策は厳しいです。", kana: "そのせいさくはきびしいです。", romaji: "Sono seisaku wa kibishii desu.",
+            id: "Kebijakan itu ketat."
+          },
+          {
+            ctx: "郵局寄件", zh: "這是保羅的包裹。",
+            ja: "それはポールの小包です。", kana: "それはぽーるのこづつみです。", romaji: "Sore wa Pooru no kozutsumi desu.",
+            id: "Ini adalah paket milik Paul."
+          },
+          {
+            ctx: "警局報案", zh: "我把證件交給警員。",
+            ja: "私は警察官に身分証を渡します。", kana: "わたしはけいさつかんにみぶんしょうをわたします。", romaji: "Watashi wa keisatsukan ni mibunshou o watashimasu.",
+            id: "Saya memberikan kartu identitas kepada petugas."
+          },
+          {
+            ctx: "社會現象", zh: "我們把連署書寄給他。",
+            ja: "私たちは彼に請願書を送ります。", kana: "わたしたちはかれにせいがんしょをおくります。", romaji: "Watashitachi wa kare ni seigansho o okurimasu.",
+            id: "Kami mengirimkannya petisi itu."
+          },
+          {
+            ctx: "政府機關", zh: "他把它呈交給市長。",
+            ja: "彼はそれを市長に届けます。", kana: "かれはそれをしちょうにとどけます。", romaji: "Kare wa sore o shichou ni todokemasu.",
+            id: "Dia menyampaikannya kepada wali kota."
+          },
+          {
+            ctx: "警局報案", zh: "她向他回報這件事。",
+            ja: "彼女はそれを彼に報告します。", kana: "かのじょはそれをかれにほうこくします。", romaji: "Kanojo wa sore o kare ni houkoku shimasu.",
+            id: "Dia melaporkannya kepadanya."
+          },
+          {
+            ctx: "科技趨勢", zh: "這個趨勢是全球性的嗎？",
+            ja: "そのトレンドは世界的なものですか？", kana: "そのとれんどはせかいてきなものですか？", romaji: "Sono torendo wa sekaiteki na mono desu ka?",
+            id: "Apakah tren itu bersifat global?"
+          },
+          {
+            ctx: "社會現象", zh: "這些法律很公平。",
+            ja: "法律は公平です。", kana: "ほうりつはこうへいです。", romaji: "Houritsu wa kouhei desu.",
+            id: "Hukum-hukum itu adil."
+          },
+          {
+            ctx: "郵局寄件", zh: "我必須把它郵寄給他。",
+            ja: "私はそれを彼に郵送しなければなりません。", kana: "わたしはそれをかれにゆうそうしなければなりません。", romaji: "Watashi wa sore o kare ni yuusou shinakereba narimasen.",
+            id: "Saya harus mengirimkannya lewat pos kepadanya."
+          },
+          {
+            ctx: "環境保護", zh: "我想向她說明這個議題。",
+            ja: "私はそれを彼女に説明したいです。", kana: "わたしはそれをかのじょにせつめいしたいです。", romaji: "Watashi wa sore o kanojo ni setsumei shitai desu.",
+            id: "Saya ingin menjelaskannya kepadanya."
+          },
+          {
+            ctx: "公共服務", zh: "我明天要去投票。",
+            ja: "私は明日投票します。", kana: "わたしはあしたとうひょうします。", romaji: "Watashi wa ashita touhyou shimasu.",
+            id: "Saya akan memilih besok."
+          },
+          {
+            ctx: "新聞議題", zh: "我不能忽視這個議題。",
+            ja: "私はその問題を無視できません。", kana: "わたしはそのもんだいをむしできません。", romaji: "Watashi wa sono mondai o mushi dekimasen.",
+            id: "Saya tidak bisa mengabaikan masalah itu."
+          }
+        ]
+      }
+    ];
+
+    const LANG_CONFIG = {
+      ja: {
+        name: "日文（日本語）",
+        short: "日本語",
+        code: "ja-JP",
+        prefix: "ja",
+        voiceLabel: "日文語音",
+        badge: "Tim Ferriss 12 Core Sentences • 日本語 (ja-JP)",
+        naturalRegex: /natural|neural|google|kyoko|otoya|nanami|keita|haruka|enhanced|premium/i
+      },
+      id: {
+        name: "印尼語（Bahasa Indonesia）",
+        short: "Bahasa Indonesia",
+        code: "id-ID",
+        prefix: "id",
+        voiceLabel: "印尼語語音",
+        badge: "Tim Ferriss 12 Core Sentences • Bahasa Indonesia (id-ID)",
+        naturalRegex: /natural|neural|google|damayanti|gadis|ardi|enhanced|premium/i
+      }
+    };
+
+    // =========================================================================
+    // 3. 應用程式狀態管理
+    // =========================================================================
+    const state = {
+      lang: "ja",               // "ja" | "id"
+      activeCatId: "core",
+      voices: [],
+      selectedVoiceURI: { ja: "", id: "" },
+      rate: 0.95,
+      pauseSec: 1.2,
+      blindMode: false,
+      showPhonetics: true,      // 日文模式下顯示假名與羅馬音
+      settingsCollapsed: false,
+      playingIndex: null,
+      loopIndex: null,
+      revealedIndex: null,
+      playMode: "idle",         // "idle" | "single" | "all"
+      pauseTimer: null,
+      sessionToken: 0
+    };
+
+    const synth = window.speechSynthesis;
+
+    // DOM 元素參照
+    const headerBadge = document.getElementById("header-badge");
+    const langBtnJa = document.getElementById("lang-btn-ja");
+    const langBtnId = document.getElementById("lang-btn-id");
+    const tabsNav = document.getElementById("tabs-nav");
+    const voiceLabel = document.getElementById("voice-label");
+    const voiceSelect = document.getElementById("voice-select");
+    const rateSlider = document.getElementById("rate-slider");
+    const rateValue = document.getElementById("rate-value");
+    const pauseSlider = document.getElementById("pause-slider");
+    const pauseValue = document.getElementById("pause-value");
+    const btnBlind = document.getElementById("btn-blind");
+    const btnPhonetics = document.getElementById("btn-phonetics");
+    const btnCollapse = document.getElementById("btn-collapse");
+    const collapseLabel = document.getElementById("collapse-label");
+    const controlsSettings = document.getElementById("controls-settings");
+    const categoryHeading = document.getElementById("category-heading");
+    const subtagsRow = document.getElementById("subtags-row");
+    const playbackStatus = document.getElementById("playback-status");
+    const cardsList = document.getElementById("cards-list");
+    const warningBanner = document.getElementById("warning-banner");
+    const toastEl = document.getElementById("toast");
+    let toastTimer = null;
+
+    function getActiveCategory() {
+      return CATEGORIES.find(c => c.id === state.activeCatId) || CATEGORIES[0];
+    }
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove("show");
+      }, 2200);
+    }
+
+    function showWarning(message) {
+      warningBanner.textContent = message;
+      warningBanner.classList.add("show");
+    }
+
+    function hideWarning() {
+      warningBanner.classList.remove("show");
+      warningBanner.textContent = "";
+    }
+
+    // =========================================================================
+    // 4. 語音引擎載入（自動依目前語言篩選 ja-JP / id-ID）
+    // =========================================================================
+    function loadVoices() {
+      if (!synth) {
+        showWarning("您的瀏覽器不支援 Web Speech API 語音朗讀功能，建議使用 Chrome、Edge 或 Safari。");
+        return;
+      }
+
+      const cfg = LANG_CONFIG[state.lang];
+      const allVoices = synth.getVoices();
+      const matched = allVoices.filter(v => v.lang && v.lang.toLowerCase().startsWith(cfg.prefix));
+
+      voiceLabel.textContent = cfg.voiceLabel;
+
+      if (matched.length === 0) {
+        state.voices = [];
+        voiceSelect.innerHTML = `<option value="">系統預設語音 (${cfg.code})</option>`;
+        showWarning(`目前裝置尚未偵測到內建的「${cfg.name}」語音，系統將嘗試使用預設引擎朗讀；建議在 Chrome / Edge 電腦版或手機系統設定中下載對應語音包以獲得最佳發音。`);
+        return;
+      }
+
+      hideWarning();
+
+      matched.sort((a, b) => {
+        const score = (v) => {
+          let s = 0;
+          if (v.lang.toLowerCase().replace("_", "-") === cfg.code.toLowerCase()) s += 5;
+          if (cfg.naturalRegex.test(v.name)) s += 5;
+          if (v.default) s += 1;
+          return s;
+        };
+        return score(b) - score(a);
+      });
+
+      state.voices = matched;
+      const prevURI = state.selectedVoiceURI[state.lang];
+
+      voiceSelect.innerHTML = matched
+        .map(v => `<option value="${encodeURIComponent(v.voiceURI)}">${v.name} (${v.lang})</option>`)
+        .join("");
+
+      if (prevURI && matched.some(v => v.voiceURI === prevURI)) {
+        voiceSelect.value = encodeURIComponent(prevURI);
+      } else {
+        state.selectedVoiceURI[state.lang] = matched[0].voiceURI;
+        voiceSelect.value = encodeURIComponent(matched[0].voiceURI);
+      }
+    }
+
+    // =========================================================================
+    // 5. 語言切換與介面渲染
+    // =========================================================================
+    function switchLanguage(lang) {
+      if (state.lang === lang) return;
+      stopPlayback();
+      state.lang = lang;
+      state.revealedIndex = null;
+
+      document.body.setAttribute("data-lang", lang);
+      headerBadge.textContent = LANG_CONFIG[lang].badge;
+      langBtnJa.classList.toggle("active", lang === "ja");
+      langBtnId.classList.toggle("active", lang === "id");
+
+      // 假名／羅馬音切換按鈕僅在日文模式顯示
+      btnPhonetics.classList.toggle("hidden", lang !== "ja");
+
+      loadVoices();
+      renderCards();
+      showToast(`已切換為「${LANG_CONFIG[lang].name}」`);
+    }
+
+    function renderTabs() {
+      tabsNav.innerHTML = CATEGORIES.map(cat => {
+        const isActive = cat.id === state.activeCatId;
+        return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${isActive}"
+            class="tab-btn ${isActive ? 'active' : ''}"
+            onclick="switchCategory('${cat.id}')"
+          >
+            <span class="tab-num">${cat.num}.</span>
+            <span>${cat.label}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderCards() {
+      const cat = getActiveCategory();
+      const isJa = state.lang === "ja";
+
+      categoryHeading.innerHTML = `
+        <span>${cat.num}. ${cat.label}</span>
+        <span class="category-en">(${cat.enLabel})</span>
+      `;
+      subtagsRow.innerHTML = `
+        <span class="subtag-label">涵蓋情境：</span>
+        ${cat.subtags.map(t => `<span class="subtag-pill">${t}</span>`).join("")}
+      `;
+
+      if (state.playingIndex !== null) {
+        const numStr = String(state.playingIndex + 1).padStart(2, "0");
+        if (state.playMode === "all") {
+          playbackStatus.textContent = `連續播放中：第 ${numStr} 句`;
+        } else if (state.loopIndex === state.playingIndex) {
+          playbackStatus.textContent = `單句循環中：第 ${numStr} 句`;
+        } else {
+          playbackStatus.textContent = `朗讀中：第 ${numStr} 句`;
+        }
+      } else {
+        playbackStatus.textContent = state.blindMode
+          ? "盲聽模式：移入或點擊句子顯示原文"
+          : "點擊任一卡片即可發音";
+      }
+
+      cardsList.innerHTML = cat.sentences.map((item, idx) => {
+        const numStr = String(idx + 1).padStart(2, "0");
+        const isPlaying = state.playingIndex === idx;
+        const isLooping = state.loopIndex === idx;
+        const isRevealed = state.revealedIndex === idx;
+        const targetSentence = isJa ? item.ja : item.id;
+
+        return `
+          <article class="sentence-card ${isPlaying ? 'playing' : ''} ${isRevealed ? 'revealed' : ''}">
+            <div
+              class="card-left"
+              onclick="playSingle(${idx})"
+              tabindex="0"
+              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();playSingle(${idx});}"
+              aria-label="播放第 ${numStr} 句：${targetSentence}"
+            >
+              <div class="num-badge">${numStr}</div>
+              <div class="card-body">
+                <div class="tags-row">
+                  <span class="grammar-tag">${GRAMMAR_TAGS[idx]}</span>
+                  <span class="context-tag">${item.ctx}</span>
+                </div>
+                <h3 class="target-text">${targetSentence}</h3>
+                ${
+                  isJa && state.showPhonetics
+                    ? `<div class="ja-phonetics">
+                         <span class="ja-kana">${item.kana}</span>
+                         <span class="ja-romaji">${item.romaji}</span>
+                       </div>`
+                    : ''
+                }
+                <p class="zh-text">${item.zh}</p>
+              </div>
+            </div>
+
+            <div class="card-actions">
+              <button
+                type="button"
+                class="icon-btn ${isLooping ? 'loop-active' : ''}"
+                onclick="toggleCardLoop(${idx})"
+                title="${isLooping ? '關閉單句循環' : '開啟單句循環'}"
+                aria-label="第 ${numStr} 句單句循環開關"
+                aria-pressed="${isLooping}"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="17 1 21 5 17 9"></polyline>
+                  <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                  <polyline points="7 23 3 19 7 15"></polyline>
+                  <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                class="icon-btn ${isPlaying ? 'playing' : ''}"
+                onclick="playSingle(${idx})"
+                title="播放此句"
+                aria-label="播放第 ${numStr} 句"
+              >
+                ${
+                  isPlaying
+                    ? `<div class="wave-bars"><span></span><span></span><span></span></div>`
+                    : `<svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                         <path d="M6.3 2.84A1.5 1.5 0 004 4.11v11.78a1.5 1.5 0 002.3 1.27l9.34-5.89a1.5 1.5 0 000-2.54L6.3 2.84z" />
+                       </svg>`
+                }
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // 6. 語音播放核心邏輯
+    // =========================================================================
+    function cancelActiveSpeech() {
+      state.sessionToken += 1;
+      if (state.pauseTimer) {
+        clearTimeout(state.pauseTimer);
+        state.pauseTimer = null;
+      }
+      if (synth) {
+        synth.cancel();
+      }
+    }
+
+    function stopPlayback() {
+      cancelActiveSpeech();
+      state.playingIndex = null;
+      state.loopIndex = null;
+      state.playMode = "idle";
+      renderCards();
+    }
+
+    function speakSentence(index) {
+      if (!synth) {
+        showWarning("您的瀏覽器不支援語音朗讀功能。");
+        return;
+      }
+
+      const cat = getActiveCategory();
+      if (index < 0 || index >= cat.sentences.length) {
+        stopPlayback();
+        return;
+      }
+
+      cancelActiveSpeech();
+      const token = state.sessionToken;
+      state.playingIndex = index;
+      renderCards();
+
+      if (state.playMode === "all") {
+        const cardEl = cardsList.children[index];
+        if (cardEl) {
+          cardEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      }
+
+      const cfg = LANG_CONFIG[state.lang];
+      const textToSpeak = state.lang === "ja" ? cat.sentences[index].ja : cat.sentences[index].id;
+      const utterance = new SpeechSynthesisUtterance(textToSpeak);
+      utterance.lang = cfg.code;
+      utterance.rate = state.rate;
+
+      const selectedURI = state.selectedVoiceURI[state.lang];
+      const selectedVoice = state.voices.find(v => v.voiceURI === selectedURI);
+      if (selectedVoice) {
+        utterance.voice = selectedVoice;
+      }
+
+      utterance.onend = () => {
+        if (token !== state.sessionToken) return;
+        const pauseMs = Math.round(state.pauseSec * 1000);
+
+        if (state.playMode === "single" && state.loopIndex === index) {
+          state.pauseTimer = setTimeout(() => {
+            if (token === state.sessionToken && state.loopIndex === index) {
+              speakSentence(index);
+            }
+          }, pauseMs);
+        } else if (state.playMode === "all") {
+          const nextIdx = index + 1;
+          if (nextIdx < cat.sentences.length) {
+            state.pauseTimer = setTimeout(() => {
+              if (token === state.sessionToken && state.playMode === "all") {
+                speakSentence(nextIdx);
+              }
+            }, pauseMs);
+          } else {
+            stopPlayback();
+          }
+        } else {
+          state.playingIndex = null;
+          state.playMode = "idle";
+          renderCards();
+        }
+      };
+
+      utterance.onerror = (event) => {
+        if (token !== state.sessionToken) return;
+        if (event.error === "interrupted" || event.error === "canceled") return;
+        stopPlayback();
+      };
+
+      synth.speak(utterance);
+    }
+
+    function playSingle(index) {
+      state.revealedIndex = index;
+      if (state.loopIndex !== index) {
+        state.loopIndex = null;
+      }
+      state.playMode = "single";
+      speakSentence(index);
+    }
+
+    function toggleCardLoop(index) {
+      if (state.loopIndex === index) {
+        stopPlayback();
+        showToast("已關閉單句循環");
+      } else {
+        state.revealedIndex = index;
+        state.loopIndex = index;
+        state.playMode = "single";
+        speakSentence(index);
+        showToast(`已開啟第 ${String(index + 1).padStart(2, "0")} 句單句循環`);
+      }
+    }
+
+    function playAll() {
+      state.loopIndex = null;
+      state.playMode = "all";
+      speakSentence(0);
+    }
+
+    function switchCategory(catId) {
+      if (state.activeCatId === catId) return;
+      stopPlayback();
+      state.activeCatId = catId;
+      state.revealedIndex = null;
+      renderTabs();
+      renderCards();
+    }
+
+    function toggleBlindMode() {
+      state.blindMode = !state.blindMode;
+      state.revealedIndex = null;
+      document.body.classList.toggle("blind-mode", state.blindMode);
+      btnBlind.classList.toggle("active", state.blindMode);
+      btnBlind.innerHTML = `<span>盲聽模式：${state.blindMode ? "開" : "關"}</span>`;
+      renderCards();
+    }
+
+    function togglePhonetics() {
+      state.showPhonetics = !state.showPhonetics;
+      btnPhonetics.classList.toggle("active", state.showPhonetics);
+      btnPhonetics.innerHTML = `<span>假名／羅馬音：${state.showPhonetics ? "開" : "關"}</span>`;
+      renderCards();
+    }
+
+    function toggleSettingsPanel() {
+      state.settingsCollapsed = !state.settingsCollapsed;
+      controlsSettings.classList.toggle("collapsed", state.settingsCollapsed);
+      btnCollapse.setAttribute("aria-expanded", String(!state.settingsCollapsed));
+      collapseLabel.textContent = state.settingsCollapsed ? "展開語音設定 ▼" : "收合語音設定 ▲";
+    }
+
+    // =========================================================================
+    // 7. 複製本組句子（相容 iFrame 與各瀏覽器）
+    // =========================================================================
+    function copyCurrentCategory() {
+      const cat = getActiveCategory();
+      const isJa = state.lang === "ja";
+      const text = cat.sentences
+        .map((s, idx) => `${String(idx + 1).padStart(2, "0")}. ${isJa ? s.ja : s.id}`)
+        .join("\n");
+
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+
+      try {
+        document.execCommand("copy");
+        showToast(`已複製「${cat.label}」12 句${LANG_CONFIG[state.lang].short}！`);
+      } catch (err) {
+        showToast("複製失敗，請手動選取文字複製。");
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+
+    // =========================================================================
+    // 8. 事件監聽與初始化
+    // =========================================================================
+    voiceSelect.addEventListener("change", (e) => {
+      state.selectedVoiceURI[state.lang] = decodeURIComponent(e.target.value);
+    });
+
+    rateSlider.addEventListener("input", (e) => {
+      state.rate = parseFloat(e.target.value);
+      rateValue.textContent = `${state.rate.toFixed(2)}x`;
+    });
+
+    pauseSlider.addEventListener("input", (e) => {
+      state.pauseSec = parseFloat(e.target.value);
+      pauseValue.textContent = `${state.pauseSec.toFixed(1)}s`;
+    });
+
+    window.addEventListener("beforeunload", () => {
+      if (synth) synth.cancel();
+    });
+
+    loadVoices();
+    if (synth && typeof synth.onvoiceschanged !== "undefined") {
+      synth.onvoiceschanged = loadVoices;
+    }
+    setTimeout(loadVoices, 500);
+
+    renderTabs();
+    renderCards();
+  </script>
+</body>
+</html>
